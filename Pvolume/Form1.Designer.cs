@@ -31,9 +31,9 @@
             this.lblRaio = new System.Windows.Forms.Label();
             this.lblAltura = new System.Windows.Forms.Label();
             this.lblVolume = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
+            this.txtVolume = new System.Windows.Forms.TextBox();
+            this.txtAltura = new System.Windows.Forms.TextBox();
+            this.txtRaio = new System.Windows.Forms.TextBox();
             this.button1 = new System.Windows.Forms.Button();
             this.btnLimpar = new System.Windows.Forms.Button();
             this.btnFechar = new System.Windows.Forms.Button();
@@ -66,26 +66,29 @@
             this.lblVolume.TabIndex = 2;
             this.lblVolume.Text = "Vulume";
             // 
-            // textBox2
+            // txtVolume
             // 
-            this.textBox2.Location = new System.Drawing.Point(163, 167);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(221, 26);
-            this.textBox2.TabIndex = 4;
+            this.txtVolume.Enabled = false;
+            this.txtVolume.Location = new System.Drawing.Point(163, 167);
+            this.txtVolume.Name = "txtVolume";
+            this.txtVolume.Size = new System.Drawing.Size(221, 26);
+            this.txtVolume.TabIndex = 4;
             // 
-            // textBox3
+            // txtAltura
             // 
-            this.textBox3.Location = new System.Drawing.Point(163, 79);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(221, 26);
-            this.textBox3.TabIndex = 5;
+            this.txtAltura.Location = new System.Drawing.Point(163, 79);
+            this.txtAltura.Name = "txtAltura";
+            this.txtAltura.Size = new System.Drawing.Size(221, 26);
+            this.txtAltura.TabIndex = 5;
+            this.txtAltura.Validated += new System.EventHandler(this.txtAltura_Validated);
             // 
-            // textBox4
+            // txtRaio
             // 
-            this.textBox4.Location = new System.Drawing.Point(163, 36);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(221, 26);
-            this.textBox4.TabIndex = 6;
+            this.txtRaio.Location = new System.Drawing.Point(163, 33);
+            this.txtRaio.Name = "txtRaio";
+            this.txtRaio.Size = new System.Drawing.Size(221, 26);
+            this.txtRaio.TabIndex = 6;
+            this.txtRaio.Validated += new System.EventHandler(this.txtRaio_Validated);
             // 
             // button1
             // 
@@ -95,12 +98,13 @@
             this.button1.TabIndex = 7;
             this.button1.Text = "Calcular";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // btnLimpar
             // 
-            this.btnLimpar.Location = new System.Drawing.Point(375, 251);
+            this.btnLimpar.Location = new System.Drawing.Point(359, 250);
             this.btnLimpar.Name = "btnLimpar";
-            this.btnLimpar.Size = new System.Drawing.Size(175, 119);
+            this.btnLimpar.Size = new System.Drawing.Size(165, 119);
             this.btnLimpar.TabIndex = 8;
             this.btnLimpar.Text = "Limpar";
             this.btnLimpar.UseVisualStyleBackColor = true;
@@ -108,12 +112,13 @@
             // 
             // btnFechar
             // 
-            this.btnFechar.Location = new System.Drawing.Point(611, 250);
+            this.btnFechar.Location = new System.Drawing.Point(558, 249);
             this.btnFechar.Name = "btnFechar";
             this.btnFechar.Size = new System.Drawing.Size(164, 120);
             this.btnFechar.TabIndex = 9;
             this.btnFechar.Text = "Fechar";
             this.btnFechar.UseVisualStyleBackColor = true;
+            this.btnFechar.Click += new System.EventHandler(this.btnFechar_Click);
             // 
             // Form1
             // 
@@ -123,9 +128,9 @@
             this.Controls.Add(this.btnFechar);
             this.Controls.Add(this.btnLimpar);
             this.Controls.Add(this.button1);
-            this.Controls.Add(this.textBox4);
-            this.Controls.Add(this.textBox3);
-            this.Controls.Add(this.textBox2);
+            this.Controls.Add(this.txtRaio);
+            this.Controls.Add(this.txtAltura);
+            this.Controls.Add(this.txtVolume);
             this.Controls.Add(this.lblVolume);
             this.Controls.Add(this.lblAltura);
             this.Controls.Add(this.lblRaio);
@@ -141,9 +146,9 @@
         private System.Windows.Forms.Label lblRaio;
         private System.Windows.Forms.Label lblAltura;
         private System.Windows.Forms.Label lblVolume;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.TextBox txtVolume;
+        private System.Windows.Forms.TextBox txtAltura;
+        private System.Windows.Forms.TextBox txtRaio;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnLimpar;
         private System.Windows.Forms.Button btnFechar;
